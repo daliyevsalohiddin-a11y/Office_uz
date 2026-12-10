@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Alifbo — kirill va lotin o‘giruvchi</title>
+<meta name="claude:search" content="Online tool that converts Uzbek text between Cyrillic, current Latin and the new Latin alphabet (Ö, Ğ, Ş, Ç). Paste text, the source script is detected per word, and the result updates as you type. Similar to Uzbek transliteration sites such as UzOffice or lotin-kirill converters.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f1f4ff;--surface:#fff;--soft:#e6ebff;--ink:#16204a;--muted:#5d6794;--hero:#3b5bdb;--hero-ink:#fff;--pop:#ffc933;--pop-ink:#16204a;--teal:#12b8a6;--pink:#ff6b8b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1530;--surface:#19214a;--soft:#222c5e;--ink:#eef1ff;--muted:#a4adda;--hero:#3b5bdb;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1530;--surface:#19214a;--soft:#222c5e;--ink:#eef1ff;--muted:#a4adda;--hero:#3b5bdb;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 56px}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:26px;padding:30px 26px 28px;margin-bottom:26px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:190px;height:190px;background:var(--teal);right:-50px;top:-60px;opacity:.85;animation:float 7s ease-in-out infinite}
+.hero::after{width:110px;height:110px;background:var(--pink);right:90px;bottom:-45px;opacity:.9;animation:float 9s ease-in-out infinite reverse}
+.hero>*{position:relative;z-index:1}
+.chain{font:800 clamp(3rem,13vw,6.2rem)/1 "Noto Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:.1em .22em;align-items:baseline;color:var(--pop)}
+.chain span{display:inline-block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;transition:transform .25s}
+.chain span:nth-child(2){animation-delay:.15s}.chain span:nth-child(3){animation-delay:.3s}
+.chain span:hover{transform:translateY(-8px) rotate(-6deg) scale(1.08)}
+.chain span+span::before{content:"→";color:var(--hero-ink);opacity:.6;margin-right:.2em;font-weight:400;font-size:.6em}
+h1{font-size:1.35rem;font-weight:800;margin:16px 0 6px}
+.lead{margin:0;max-width:52ch;opacity:.93}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--soft);border-radius:999px}
+.seg label{cursor:pointer;font-weight:700;font-size:.93rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label span{display:block;padding:8px 18px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.seg label:hover span{transform:translateY(-1px)}
+.seg input:checked+span{background:var(--hero);color:#fff;transform:scale(1.04)}
+.seg input:focus-visible+span{outline:3px solid var(--pop);outline-offset:1px}
+.det{color:var(--muted);font-size:.93rem;font-weight:600}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s}
+.pane:focus-within{transform:translateY(-3px)}
+.pane h2{margin:0;padding:12px 18px;font-size:.95rem;font-weight:800;color:var(--muted)}
+textarea{flex:1;min-height:290px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.08rem;line-height:1.65;padding:4px 18px 14px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--pop);outline-offset:-3px;border-radius:12px}
+#dst.flash{animation:flash .5s ease-out}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:var(--soft);font-size:.85rem;color:var(--muted);font-weight:600;position:relative}
+.foot .sp{margin-left:auto}
+button{font:inherit;font-size:.88rem;font-weight:700;padding:7px 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .18s,background .18s,color .18s}
+button:hover{background:var(--pop);color:var(--pop-ink);transform:translateY(-2px) scale(1.04)}
+button:active{transform:scale(.94)}
+button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+button.pri{background:var(--teal);color:#06302b}
+button.pri:hover{background:var(--pop);color:var(--pop-ink)}
+.bit{position:absolute;left:60px;top:4px;font-size:1.3rem;pointer-events:none;animation:burst 1s ease-out forwards}
+h3{font-size:1.2rem;font-weight:800;margin:40px 0 14px}
+.tw{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:460px;background:var(--surface);border-radius:20px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left}
+th{font-size:.85rem;font-weight:800;background:var(--pop);color:var(--pop-ink)}
+tr:nth-child(even) td{background:var(--soft)}
+td.g{font:800 1.3rem "Noto Sans",system-ui,sans-serif}
+tbody tr,tr{transition:transform .2s}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px;max-width:70ch}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(16px) translateX(-10px)}}
+@keyframes flash{from{background:color-mix(in srgb,var(--pop) 45%,transparent)}to{background:transparent}}
+@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="chain" aria-hidden="true"><span>Ш</span><span>Sh</span><span>Ş</span></div>
+<h1>Kirill, lotin va yangi lotin o‘giruvchi</h1>
+<p class="lead">Matnni joylashtiring, natija yozishingiz bilan tayyor bo‘ladi. Har bir so‘zning alifbosi o‘zi aniqlanadi, aralash matn ham mumkin.</p></header>
+
+<div class="bar">
+  <div class="seg" role="radiogroup" aria-label="Qaysi alifboga">
+    <label><input type="radio" name="t" value="cyr"><span>Ў Kirill</span></label>
+    <label><input type="radio" name="t" value="lat" checked><span>Ab Lotin</span></label>
+    <label><input type="radio" name="t" value="nl"><span>Ş Yangi lotin</span></label>
+  </div>
+  <span class="det" id="det" aria-live="polite"></span>
+</div>
+
+<div class="panes">
+  <section class="pane">
+    <h2>✍️ Matn</h2>
+    <textarea id="src" maxlength="10000" placeholder="Matnni shu yerga joylashtiring" spellcheck="false"></textarea>
+    <div class="foot">
+      <button id="sample">🎲 Namuna</button><button id="clear">🧹 Tozalash</button>
+      <span class="sp"><span id="cnt">0</span> / 10 000</span>
+    </div>
+  </section>
+  <section class="pane">
+    <h2>✨ Natija</h2>
+    <textarea id="dst" readonly aria-label="Natija"></textarea>
+    <div class="foot">
+      <button id="copy" class="pri">📋 Nusxalash</button><button id="swap">🔁 Natijani matnga o‘tkazish</button>
+      <span class="sp" id="msg" aria-live="polite"></span>
+    </div>
+  </section>
+</div>
+
+<h3>🔤 Yangi alifboda o‘zgargan harflar</h3>
+<div class="tw"><table>
+<tr><th>Kirill</th><th>Amaldagi lotin</th><th>Yangi lotin</th><th>Misol</th></tr>
+<tr><td class="g">Ў ў</td><td class="g">O‘ o‘</td><td class="g">Ö ö</td><td>o‘zbek → özbek</td></tr>
+<tr><td class="g">Ғ ғ</td><td class="g">G‘ g‘</td><td class="g">Ğ ğ</td><td>tog‘ → toğ</td></tr>
+<tr><td class="g">Ш ш</td><td class="g">Sh sh</td><td class="g">Ş ş</td><td>shahar → şahar</td></tr>
+<tr><td class="g">Ч ч</td><td class="g">Ch ch</td><td class="g">Ç ç</td><td>choy → çoy</td></tr>
+</table></div>
+<p class="note">O‘girish qoidalarga asoslangan: е, ё, ю, я, ц, ъ va tutuq belgisi (’) harfma-harf emas, so‘z ichidagi o‘rniga qarab almashtiriladi. Rasmiy hujjatlar uchun natijani albatta tekshiring: xorijiy o‘zlashma so‘zlarda istisnolar bo‘lishi mumkin.</p>
+</main>
+
+<script>
+var AP = "\u2018\u2019\u02BB\u02BC'`\u00B4";
+var VOW = "аеёиоуўэюяы";
+var isL = function (c) { return !!c && /\p{L}/u.test(c); };
+var isUp = function (c) { return !!c && c !== c.toLowerCase(); };
+
+function tokenize(t) {
+  var ch = Array.from(t), out = [], cur = "", w = null;
+  for (var i = 0; i < ch.length; i++) {
+    var c = ch[i], p = ch[i - 1], n = ch[i + 1], isw = isL(c);
+    if (!isw && AP.indexOf(c) > -1 && isL(p)) isw = isL(n) || "oOgG".indexOf(p) > -1;
+    if (isw !== w && cur) { out.push({ w: w, s: cur }); cur = ""; }
+    w = isw; cur += c;
+  }
+  if (cur) out.push({ w: w, s: cur });
+  return out;
+}
+
+function normApos(s) {
+  var ch = Array.from(s), o = "";
+  for (var i = 0; i < ch.length; i++) {
+    var c = ch[i];
+    if (AP.indexOf(c) > -1) c = (i > 0 && "oOgG".indexOf(ch[i - 1]) > -1) ? "\u2018" : "\u2019";
+    o += c;
+  }
+  return o;
+}
+
+var CY = {"а":"a","б":"b","в":"v","г":"g","д":"d","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ч":"ch","ш":"sh","ъ":"\u2019","э":"e","ю":"yu","я":"ya","ё":"yo","ў":"o\u2018","қ":"q","ғ":"g\u2018","ҳ":"h","щ":"shch","ы":"i","ь":"","ц":"ts","е":"ye"};
+
+function cyr2lat(w) {
+  var ch = Array.from(w), out = "";
+  for (var i = 0; i < ch.length; i++) {
+    var c = ch[i], l = c.toLowerCase(), r = CY[l];
+    if (r === undefined) { out += c; continue; }
+    var prev = (ch[i - 1] || "").toLowerCase();
+    if (l === "е") r = (i === 0 || VOW.indexOf(prev) > -1 || prev === "ъ") ? "ye" : "e";
+    if (l === "ц") r = (i === 0 || VOW.indexOf(prev) < 0) ? "s" : "ts";
+    if (c !== l) {
+      var up = isUp(ch[i + 1]) || isUp(ch[i - 1]);
+      r = (r.length > 1 && !up) ? r[0].toUpperCase() + r.slice(1) : r.toUpperCase();
+    }
+    out += r;
+  }
+  return out;
+}
+
+var LC = {a:"а",b:"б",d:"д",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з",c:"ц","\u2019":"ъ"};
+
+function lat2cyr(w) {
+  var ch = Array.from(normApos(w)), out = "";
+  for (var i = 0; i < ch.length; i++) {
+    var c = ch[i], l = c.toLowerCase();
+    var n = (ch[i + 1] || "").toLowerCase(), n2 = (ch[i + 2] || "").toLowerCase();
+    var r, adv = 1;
+    if ((l === "o" || l === "g") && n === "\u2018") { r = l === "o" ? "ў" : "ғ"; adv = 2; }
+    else if (l === "s" && n === "h") { r = "ш"; adv = 2; }
+    else if (l === "c" && n === "h") { r = "ч"; adv = 2; }
+    else if (l === "y" && n === "o" && n2 !== "\u2018") { r = "ё"; adv = 2; }
+    else if (l === "y" && n === "u") { r = "ю"; adv = 2; }
+    else if (l === "y" && n === "a") { r = "я"; adv = 2; }
+    else if (l === "y" && n === "e") { r = "е"; adv = 2; }
+    else if (l === "e") r = i === 0 ? "э" : "е";
+    else r = LC[l];
+    if (r === undefined) { out += c; continue; }
+    if (c !== l) r = r.toUpperCase();
+    out += r; i += adv - 1;
+  }
+  return out;
+}
+
+var N2C = {"ö":"o\u2018","ğ":"g\u2018","ş":"sh","ç":"ch"};
+function newToCur(w) {
+  var ch = Array.from(w), out = "";
+  for (var i = 0; i < ch.length; i++) {
+    var c = ch[i], m = N2C[c.toLowerCase()];
+    if (!m) { out += c; continue; }
+    if (c === c.toLowerCase()) { out += m; continue; }
+    out += (isUp(ch[i + 1]) || isUp(ch[i - 1])) ? m.toUpperCase() : m[0].toUpperCase() + m.slice(1);
+  }
+  return out;
+}
+
+var C2N = {"o\u2018":"ö","g\u2018":"ğ","sh":"ş","ch":"ç"};
+function curToNew(w) {
+  return w.replace(/(o\u2018|g\u2018|sh|ch)/gi, function (m) {
+    var t = C2N[m.toLowerCase()];
+    return m[0] === m[0].toLowerCase() ? t : t.toUpperCase();
+  });
+}
+
+function detect(s) {
+  if (/[\u0400-\u04FF]/.test(s)) return "cyr";
+  if (/[öğşçÖĞŞÇ]/.test(s)) return "nl";
+  return "lat";
+}
+
+function convert(text, target) {
+  var stat = { cyr: 0, lat: 0, nl: 0 };
+  var out = tokenize(text).map(function (t) {
+    if (!t.w) return t.s;
+    var sc = detect(t.s); stat[sc]++;
+    if (sc === target) return t.s;
+    var lat = sc === "cyr" ? cyr2lat(t.s) : sc === "nl" ? newToCur(normApos(t.s)) : normApos(t.s);
+    if (target === "cyr") return lat2cyr(lat);
+    if (target === "nl") return curToNew(lat);
+    return lat;
+  }).join("");
+  return { out: out, stat: stat };
+}
+
+var $ = function (id) { return document.getElementById(id); };
+var src = $("src"), dst = $("dst");
+var NAMES = { cyr: "kirill", lat: "lotin", nl: "yangi lotin" };
+function target() { return document.querySelector('input[name="t"]:checked').value; }
+
+function run() {
+  var r = convert(src.value, target());
+  dst.value = r.out;
+  $("cnt").textContent = Array.from(src.value).length.toLocaleString("ru-RU");
+  var found = Object.keys(r.stat).filter(function (k) { return r.stat[k] > 0; }).map(function (k) { return NAMES[k]; });
+  $("det").textContent = found.length ? "🔎 Aniqlandi: " + found.join(" + ") + " · ✅ tayyor" : "👋 Matnni joylashtiring, qolganini o‘zim qilaman";
+  dst.classList.remove("flash"); void dst.offsetWidth; if (r.out) dst.classList.add("flash");
+}
+
+src.addEventListener("input", run);
+Array.prototype.forEach.call(document.querySelectorAll('input[name="t"]'), function (r) { r.addEventListener("change", run); });
+$("clear").addEventListener("click", function () { src.value = ""; run(); src.focus(); });
+$("sample").addEventListener("click", function () {
+  src.value = "Ўзбекистон — менинг Ватаним. Toshkent shahri juda chiroyli, ko\u2018p asrlik tarixga ega. Ёзги кунларда тоғларда ҳаво ажойиб бўлади.";
+  run();
+});
+$("swap").addEventListener("click", function () {
+  src.value = dst.value;
+  var t = target();
+  document.querySelector('input[name="t"][value="' + (t === "cyr" ? "lat" : "cyr") + '"]').checked = true;
+  run();
+});
+$("copy").addEventListener("click", function () {
+  var done = function () { $("msg").textContent = "🎉 Nusxalandi!"; confetti($("copy").parentNode); setTimeout(function () { $("msg").textContent = ""; }, 1800); };
+  var fallback = function () { dst.select(); try { document.execCommand("copy"); done(); } catch (e) { $("msg").textContent = "Belgilang va Ctrl+C bosing"; } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dst.value).then(done, fallback);
+  else fallback();
+});
+function confetti(box) {
+  var E = ["🎉","✨","🌟","💙","🎊","⭐"];
+  for (var i = 0; i < 9; i++) {
+    var b = document.createElement("span"); b.className = "bit"; b.textContent = E[i % E.length];
+    b.style.setProperty("--x", (Math.random() * 160 - 40) + "px");
+    b.style.setProperty("--y", (-40 - Math.random() * 70) + "px");
+    b.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+    box.appendChild(b); setTimeout(function (n) { n.remove(); }.bind(null, b), 1000);
+  }
+}
+run();
+</script>
+</body>
+</html>
